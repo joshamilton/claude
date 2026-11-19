@@ -1,10 +1,10 @@
-# Split single-file rips and run structure
+# Split single-file rips, convert APE and WavPack files, and run structure
 
 Steps 6 and 7 of `SKILL.md`. Run them after the albums are in their folders (step 5), on the albums that stay. Do not run on the Delete folder. The `music-tagger` environment must pass the checks in the skill `music-tagger-setup`.
 
 ## 1. Split single-file rips into tracks
 
-A single-file rip is an album folder (or disc folder) with one audio file (`.flac` or `.ape`) plus one `.cue` sheet, and no per-track audio files. If the CUE sheet has more than one `FILE` line, it is not a single-file rip.
+A single-file rip is an album folder (or disc folder) with one audio file (`.flac`, `.ape`, or `.wv`) plus one `.cue` sheet, and no per-track audio files. If the CUE sheet has more than one `FILE` line, it is not a single-file rip.
 
 1. If the `FILE` line of the CUE sheet does not name the real audio file next to it, fix that line. The tool finds the audio file through that line.
 
@@ -39,10 +39,28 @@ A single-file rip is an album folder (or disc folder) with one audio file (`.fla
 
     `<kk>` is `k` zero-padded to the width of the album's highest track number. Then list `TRACKNUMBER` and the file name of every track of the album, and check that they run `1..N` and agree.
 
-## 2. Run `structure --mode all`
+## 2. Convert per-track APE and WavPack files to FLAC
+
+`convert` and the retag steps read only FLAC. Convert every per-track `.ape` or `.wv` file of the albums that stay to FLAC, without asking. The conversion is lossless.
+
+1. Convert each file next to itself, with the same name and a `.flac` extension:
+
+    ```bash
+    conda run -n music-tagger ffmpeg -v error -i "<track>.<ape or wv>" -map 0:a -map_metadata 0 -c:a flac -compression_level 8 -sample_fmt s16 "<track>.flac"
+    ```
+
+    Use `-sample_fmt s16` only when `ffprobe` reports 16 bits for the source file (`bits_per_raw_sample`). Otherwise use `s32`.
+
+2. Check that the decoded audio is the same: decode both files to raw PCM (`ffmpeg -v error -i <file> -map 0:a -f s16le -`, or `s32le`) and compare the MD5 sums.
+
+3. When the sums match, delete the source file. When they differ, delete the new FLAC file, keep the source file, and report the album.
+
+## 3. Run `structure --mode all`
 
 `--dir` is a grouping folder (`Studio`, `Live`, `Compilation`, or `Box Set`). The command treats every subfolder of `--dir` as an album folder, and works inside each album folder, including its disc subfolders. Do not run it on the artist folder: it would treat `Studio` and the other grouping folders as albums. Run it once for each grouping folder that exists:
 
-    ```bash
-    conda run -n music-tagger --no-capture-output python /Users/joshamilton/Documents/repos/music-tagger/src/tagger.py structure --library-type popular --dir "<grouping folder>" --mode all --output-csv "/tmp/structure-<grouping folder name>.csv"
-    ```
+```bash
+conda run -n music-tagger --no-capture-output python <tagger> structure --library-type popular --dir "<grouping folder>" --mode all --output-csv "/tmp/structure-<grouping folder name>.csv"
+```
+
+`<tagger>` is defined in the skill `music-tagger-setup`.

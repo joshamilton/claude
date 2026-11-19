@@ -18,6 +18,6 @@ Write the plan as a Markdown file and give it to the user. It has these sections
 
 - Missing releases: Studio, Live, and Compilation, with year.
 
-- Questions, each with your recommended answer. Ask about anything the rules do not settle. Keep each question short and state the concrete choice.
+- Questions, numbered, each with your recommended answer. Ask about anything the rules do not settle, but never about a year (years are provisional, see `references/folder-layout.md`). Keep each question short and state the concrete choice. When the user may need to open a folder to answer, name each folder in the question, as the folder name on disk in backticks. Put an empty `ANSWER:` line under each question for the user to fill in.
 
 - After the user answers, rewrite the plan with the answers in place. Delete the "Questions" section. Do not create a "Decisions" section. Make the moves once they approve. Albums the user keeps but wants to look at again go in a "flagged for manual review" list, in the plan and in your final message.
