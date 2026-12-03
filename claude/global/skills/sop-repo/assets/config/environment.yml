@@ -1,0 +1,12 @@
+name: [project-name]
+channels:
+  - conda-forge
+dependencies:
+  - pandoc
+  - pip
+  - pre-commit
+  - python=3.14
+  - python-docx
+  - pyyaml
+  - pip:
+      - docx2pdf

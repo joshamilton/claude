@@ -66,6 +66,12 @@ Global skills (`claude/global/skills/`), available in every session:
 
 - `nextflow` — establishes conventions shared by every Nextflow pipeline
 
+- `csv-files` — my rules for writing CSV files. Currently, numbers keep at most 15 significant digits and Excel reads them as numbers, not words
+
+- `extend-xlsx` — my rules for Excel workbooks and charts. Extends the Anthropic `xlsx` skill with 
+
+- `sop-repo` — creates a repository of Standard Operating Procedures, with scripts that turn Markdown SOPs into controlled Word and PDF files
+
 Personal skills (`claude/joshamilton/skills/`), available in my personal repos:
 
 - `publication-history` — researches the print history of a book or series and writes a stand-alone summary with a PDF copy
@@ -73,6 +79,8 @@ Personal skills (`claude/joshamilton/skills/`), available in my personal repos:
 - `organize-artist-popular` - organizes a folder of popular music in the library, to the standards in my `music-tagger` library
 
 - `retag-artist-popular` - tag a folder of popular music in the library, to the standards in my `music-tagger` library
+
+- `music-tagger-setup` — supports the `organize-artist-popular` and `retag-artist-popular` skills. Creates the `music-tagger` conda environment required by the skills, and holds some shared rules
 
 Client skills (`claude/trophicnexus/<client>/skills/`) hold only what belongs to one client. Anything that any client could need goes into a global skill instead.
 
